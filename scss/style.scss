@@ -1,58 +1,136 @@
-@font-face {
-    font-family: "BadScript";
-    src: url("../assets/fonts/Bad_Script/BadScript-Regular.ttf") format("truetype");
-}
-
-@font-face {
-    font-family: "IndieFlower";
-    src: url("../assets/fonts/Indie_Flower/IndieFlower-Regular.ttf") format("truetype");
-}
-
 html, body {
     width: 100vw;
     height: 100dvh;
     min-height: 100dvh;
     margin: 0;
-    
+
     overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-
-    font-family: "BadScript", cursive;
+    
+    font-family: "Lora", serif;
     text-align: center;
 }
 
 #scene {
+    padding: 0.75%;
     z-index: 1;
 }
 
 h1 {
-    font-size: xx-large;
+    font-size: xxx-large;
+    white-space: nowrap;
+    font-family: "Alfa Slab One", serif;
+    font-weight: 400;
+    color: #ede3d3;
 }
 
 p {
-    font-size: larger;
+    font-size: x-large;
+    color: #c7d6e8;
+    margin-bottom: 5vh;
 }
 
 button {
-    padding: 12px 24px;
+    white-space: nowrap;
+    position: relative;
+    top: 0;
+    margin-top: 2.5vh;
 
-    border: none;
+    padding: 12px 24px;
+    border: 1px solid #9e452d;
     border-radius: 20px;
 
-    font-family: "IndieFlower", cursive;
+    font-family: "Arvo", serif;
+    font-weight: 700;
     font-size: large;
+    color: #263b55;
 
-    background-color: #b29ccc;
-
+    background-color: #ef8547;
     cursor: pointer;
+
+    box-shadow:
+        0 4px 0 #a65e4b,
+        0 6px 8px rgba(0, 0, 0, 0.25);
+
+    transition:
+        top 0.1s ease,
+        box-shadow 0.1s ease,
+        background-color 0.15s ease;
+    
+    // quando il mouse passa sopra
+    &:hover {
+        background-color: #f5a16b;
+    }
+
+    // quando viene premuto
+    &:active {
+        top: 4px;
+    
+        box-shadow:
+            0 0 0 #a65e4b,
+            0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    // focus da tastiera
+    &:focus-visible {
+        outline: 1px solid #a9Bdd4;
+        outline-offset: 4px;
+    }
 }
 
 .buttons-container {
     display: flex;
     flex-direction: column;
     gap: 17.5px;
+}
+
+.open-button {
+    transition: transform 0.25s ease-out;
+}
+
+.too-early-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.too-early-title {
+    min-height: 1.5em;
+    margin: 0;
+}
+
+.too-early-message {
+    min-height: 3em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.race-container {
+    position: relative;
+
+    width: min(250px, 75vw);
+    aspect-ratio: 1 / 1;
+
+    margin-top: 5vh;
+
+    img {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    }
+}
+
+.race-car {
+    transition: transform 0.6s ease-in-out;
 }
 
 .hide {
@@ -506,43 +584,33 @@ button {
 }
 
 .bg-intro {
-    background: linear-gradient(
-        135deg,
-        #efbcf5,
-        #f8f1cf,
-        #b8d1f5
-    );
+    background:
+        linear-gradient(
+            135deg,
+            #101B2D 0%,
+            #263B55 35%,
+            #A65E4B 70%,
+            #EF8547 100%
+        );
 }
 
 .bg-too-early {
-    background-color: #efe0fe;
+    background-color: #829bb8;
 
     background-image:
         linear-gradient(
             90deg,
-            rgba(45, 5, 57, 0.057) 25px,
+            rgba(38, 59, 85, 0.375) 55px,
             transparent 25px
         ),
         linear-gradient(
             0deg,
-            rgba(45, 5, 57, 0.057) 25px,
+            rgba(38, 59, 85, 0.375) 55px,
             transparent 25px
         );
 
-    background-size: 35px 35px;
+    background-size: 65px 65px;
 }
-
-// .bg-cake {
-//     background:
-//         radial-gradient(
-//             circle at 50% 35%,
-//             #ffd6e8 0%,
-//             #f8b6d8 25%,
-//             #f7a56d 50%,
-//             #c77acb 75%,
-//             #7b4a9e 100%
-//         );
-// }
 
 .bg-cake {
     background:

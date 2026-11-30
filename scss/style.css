@@ -20,6 +20,7 @@ html, body {
 }
 
 #scene {
+  padding: 1.25%;
   z-index: 1;
 }
 
@@ -32,13 +33,29 @@ p {
 }
 
 button {
+  position: relative;
   padding: 12px 24px;
   border: none;
   border-radius: 20px;
   font-family: "IndieFlower", cursive;
   font-size: large;
+  color: #382d42;
   background-color: #b29ccc;
   cursor: pointer;
+  box-shadow: 0 0 0 1px #907ba7 inset, 0 0 0 2px #cbbce0 inset, 0 4px 0 0 #806b96, 0 5px 0 0 #655078, 0 5px 0 0 rgba(0, 0, 0, 0.15);
+  transition: background-color 0.15s ease, box-shadow 0.1s ease, top 0.1s ease;
+}
+button:hover {
+  background-color: #c0add4;
+}
+button:active {
+  top: 3px;
+  background-color: #b29ccc;
+  box-shadow: 0 0 0 1px #907ba7 inset, 0 0 0 2px #cbbce0 inset, 0 0 0 0 #806b96, 0 1px 0 0 #655078, 0 2px 0 0 rgba(0, 0, 0, 0.15);
+}
+button:focus-visible {
+  outline: 2px solid #655078;
+  outline-offset: 5px;
 }
 
 .buttons-container {
@@ -536,7 +553,7 @@ button {
   }
 }
 .bg-intro {
-  background: linear-gradient(135deg, #efbcf5, #f8f1cf, #b8d1f5);
+  background: linear-gradient(135deg, #101B2D 0%, #263B55 35%, #A65E4B 70%, #EF8547 100%);
 }
 
 .bg-too-early {
