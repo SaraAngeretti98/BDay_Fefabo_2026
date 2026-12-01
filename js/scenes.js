@@ -39,8 +39,7 @@ function showTooEarlyScene(scene) {
     contentContainer.classList.add("too-early-container");
     buttonsContainer.append(openButton, goBackButton);
     // Data per sbloccare il regalo: 5 dicembre 2026 00:00:01, JavaScript inizia a contare da 0 i mesi
-    // const today = new Date();
-    const today = testBirthdayDate;
+    const today = new Date();
     // Data di sblocco del regalo
     const unlockDate = new Date(
         birthdayYear,
