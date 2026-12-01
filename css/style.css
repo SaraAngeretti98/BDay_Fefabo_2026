@@ -122,8 +122,13 @@ button:focus-visible {
 }
 
 .cake {
-  width: min(95vw, 500px);
+  width: min(90vw, 450px);
   height: auto;
+}
+
+.cake-title,
+.cake-message {
+  color: #40536f;
 }
 
 .cake-container {
@@ -131,8 +136,8 @@ button:focus-visible {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 12rem;
-  margin-bottom: 7rem;
+  margin-top: 9rem;
+  margin-bottom: 2rem;
 }
 
 .candle {
@@ -270,28 +275,57 @@ button:focus-visible {
     transform: rotate(0deg);
   }
 }
-.melted-cake {
+.exploding-cake-container {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  -o-object-fit: contain;
-     object-fit: contain;
+  display: none;
+  width: 102.5vw;
+  height: 102.5vh;
+  top: 39.5%;
+  left: 49.5%;
+  transform: translate(-50%, -50%);
   z-index: 57;
-  opacity: 0;
-  transform: scale(0);
-  transform-origin: center;
+  pointer-events: none;
+}
+.exploding-cake-container.show {
+  display: block;
+}
+.exploding-cake-container.show .snow1-cake-scene,
+.exploding-cake-container.show .snow5-cake-scene,
+.exploding-cake-container.show .snow6-cake-scene {
+  animation: snow-appear 0.75s ease-out forwards;
+}
+.exploding-cake-container.dripping .snow1-cake-scene,
+.exploding-cake-container.dripping .snow5-cake-scene,
+.exploding-cake-container.dripping .snow6-cake-scene {
+  animation: snow-fall 1.75s ease-in forwards;
+}
+.exploding-cake-container .snow1-cake-scene,
+.exploding-cake-container .snow5-cake-scene,
+.exploding-cake-container .snow6-cake-scene {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+}
+.exploding-cake-container .snow1-cake-scene {
+  top: -10%;
+  z-index: 1;
+}
+.exploding-cake-container .snow5-cake-scene {
+  bottom: -15%;
+  z-index: 5;
+}
+.exploding-cake-container .snow6-cake-scene {
+  bottom: -10%;
+  z-index: 6;
+}
+.exploding-cake-container .snow2-cake-scene,
+.exploding-cake-container .snow3-cake-scene,
+.exploding-cake-container .snow4-cake-scene {
+  display: none;
 }
 
-.melted-cake.show {
-  animation: splat 1s forwards;
-}
-
-.melted-cake.fall {
-  animation: drip 2.5s ease-in forwards;
-}
-
-@keyframes splat {
+@keyframes snow-appear {
   0% {
     transform: scale(0);
     opacity: 0;
@@ -300,26 +334,22 @@ button:focus-visible {
     transform: scale(1.25);
     opacity: 1;
   }
-  80% {
-    transform: scale(0.95);
-    opacity: 1;
-  }
   100% {
     transform: scale(1);
     opacity: 1;
   }
 }
-@keyframes drip {
+@keyframes snow-fall {
   0% {
     transform: scale(1) translateY(0);
     opacity: 1;
   }
   10% {
-    transform: scale(1) translateY(1vh);
+    transform: scale(1) translateY(2.5vh);
     opacity: 1;
   }
   100% {
-    transform: scale(1) translateY(200vh);
+    transform: scale(1) translateY(250vh);
     opacity: 1;
   }
 }
@@ -333,7 +363,7 @@ button:focus-visible {
 }
 .envelope-container {
   position: relative;
-  width: min(95vw, 400px);
+  width: min(85vw, 500px);
   min-height: 500px;
   margin: 2rem auto 0;
 }
@@ -348,14 +378,36 @@ button:focus-visible {
   transition: opacity 1s ease;
 }
 
-.envelope-flap {
+.envelope-flap-close {
   position: absolute;
   z-index: 5;
-  width: 112%;
+  width: 100%;
   left: 50%;
-  bottom: 12.75%;
+  bottom: 17%;
   transform: translateX(-50%) scaleY(1);
   transform-origin: top center;
+}
+
+.envelope-flap-open {
+  position: absolute;
+  z-index: 5;
+  width: 100%;
+  left: 50%;
+  top: 4.25%;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: bottom center;
+}
+
+@keyframes open-flap {
+  0% {
+    transform: translateX(-50%) translateY(0) scaleY(0);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0) scaleY(1);
+  }
+}
+.envelope-flap-open.open-flap-anim {
+  animation: open-flap 0.75s forwards ease-in;
 }
 
 @keyframes close-flap {
@@ -366,7 +418,7 @@ button:focus-visible {
     transform: translateX(-50%) translateY(20px) scaleY(0);
   }
 }
-.envelope-flap.close-flap-anim {
+.envelope-flap-close.close-flap-anim {
   animation: close-flap 0.75s forwards ease-in;
 }
 
@@ -393,7 +445,8 @@ button:focus-visible {
 }
 
 .envelope-front,
-.envelope-flap {
+.envelope-flap-close,
+.envelope-flap-open {
   transition: opacity 1s ease;
 }
 
@@ -404,9 +457,9 @@ button:focus-visible {
 .letter {
   position: absolute;
   z-index: 2;
-  width: 122.5%;
+  width: 100%;
   left: 50%;
-  bottom: 0;
+  bottom: 2.5vh;
   transform: translateX(-50%) translateY(0%) scaleY(0.5075);
   transform-origin: bottom center;
 }
@@ -496,6 +549,14 @@ button:focus-visible {
   bottom: -7.5%;
   left: 50%;
   transform: translate(-50%, -50%);
+  background: rgba(255, 0, 0, 0.3);
+  outline: 2px solid red;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+.seal-container img {
+  pointer-events: none;
 }
 
 .seal-top {
@@ -579,7 +640,7 @@ button:focus-visible {
 }
 
 #bokeh-container.active {
-  background-color: #f2e5ff;
+  background-color: #829bb8;
 }
 
 .bokeh-dot {
@@ -598,7 +659,7 @@ button:focus-visible {
   }
 }
 .bg-intro {
-  background: linear-gradient(135deg, #101B2D 0%, #263B55 35%, #A65E4B 70%, #EF8547 100%);
+  background: linear-gradient(135deg, #101b2d 0%, #263b55 35%, #a65e4b 70%, #ef8547 100%);
 }
 
 .bg-too-early {
@@ -608,9 +669,9 @@ button:focus-visible {
 }
 
 .bg-cake {
-  background: radial-gradient(circle at 50% 50%, #ffdcfd 0%, #f9cdab 55%, #cca5e7 85%);
+  background: radial-gradient(ellipse at 50% 40%, #fff5e9 0%, #dfb7b2 55%, #ef8547 100%);
 }
 
 .bg-envelope {
-  background: radial-gradient(circle at 15% 30%, rgba(255, 180, 210, 0.35), transparent 25%), radial-gradient(circle at 85% 20%, rgba(220, 190, 255, 0.35), transparent 25%), radial-gradient(circle at 70% 75%, rgba(180, 230, 255, 0.35), transparent 30%), radial-gradient(circle at 30% 80%, rgba(255, 230, 170, 0.35), transparent 25%), #f8f3ff;
+  background: linear-gradient(45deg, #101B2D 0%, #263B55 35%, #A65E4B 70%, #EF8547 100%);
 }/*# sourceMappingURL=style.css.map */

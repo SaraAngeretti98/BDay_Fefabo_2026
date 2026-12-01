@@ -39,7 +39,8 @@ function showTooEarlyScene(scene) {
     contentContainer.classList.add("too-early-container");
     buttonsContainer.append(openButton, goBackButton);
     // Data per sbloccare il regalo: 5 dicembre 2026 00:00:01, JavaScript inizia a contare da 0 i mesi
-    const today = new Date();
+    // const today = new Date();
+    const today = testBirthdayDate;
     // Data di sblocco del regalo
     const unlockDate = new Date(
         birthdayYear,
@@ -131,6 +132,369 @@ function showTooEarlyScene(scene) {
     });
     contentContainer.append(title, message, buttonsContainer, raceContainer);
     scene.append(contentContainer);
+}
+
+function showBirthdayDayUnlockedScene(scene) {
+    setBackground("bg-bday-unlocked");
+    createBokeh();
+    // 1. creo gli elementi
+    const title = createElement("h1", "Happy Birthday!!! 🥳");
+    // const message = createElement("p", "I've been waiting for you... 💜");
+    const letsGoButton = createElement("button", "Let's go! ✨");
+    // 2. imposto classi/event listener
+    letsGoButton.addEventListener("click", () => {
+        changeScene(showCakeScene);
+    });
+    scene.append(title, letsGoButton);
+}
+
+// nuova funzione di supporto
+function createCandle(position) {
+    const candle = document.createElement("div");
+    candle.classList.add("candle");
+    
+    candle.style.left = position + "%";
+    
+    const candleImage = document.createElement("img");
+    candleImage.src = "assets/images/candle1.png";
+    
+    const flameImage = document.createElement("img");
+    flameImage.src = "assets/images/flame1.png";
+    flameImage.classList.add("flame");
+    
+    candle.append(candleImage, flameImage);
+    
+    return {
+        element: candle,
+        flame: flameImage
+    };
+}
+
+// nuova funzione di supporto
+function relightRandomCandle(candles) {
+    const unlitCandles = candles.filter(
+        candle => candle.flame.style.display === "none"
+    );
+
+    const randomIndex = Math.floor(Math.random() * unlitCandles.length);
+    const candle = unlitCandles[randomIndex];
+
+    candle.flame.style.display = "block";
+}
+
+let explodingCakeContainer;
+
+function showCakeScene(scene) {
+    setBackground("bg-cake");
+    const title = createElement("h1", "Make a wish! ✨");
+    title.classList.add("cake-title");
+    const loading = createElement("p", "Preparing your cake...");
+    loading.classList.add("cake-message");
+    scene.append(title, loading);
+
+    setTimeout(() => {
+        const candlesHint = createElement("p", "Blow out all the candles!");
+        candlesHint.classList.add("hide", "cake-message");
+        const cakeContainer = document.createElement("div");
+        cakeContainer.classList.add("cake-container");
+        cakeContainer.classList.add("hide");
+
+        const cake = document.createElement("img");
+        cake.src = "assets/images/cake-full2.svg";
+        cake.classList.add("cake");
+
+        cakeContainer.append(cake);
+        
+        // NUOVO BLOCCO: contenitore dell'effetto neve
+        explodingCakeContainer = document.createElement("div");
+        explodingCakeContainer.classList.add("exploding-cake-container");
+
+        // 1a immagine: parte superiore della neve
+        const snowTop = document.createElement("img");
+        snowTop.src = "assets/images/snow1.png";
+        snowTop.classList.add("snow1-cake-scene");
+
+        // 2a immagine: parte inferiore della neve
+        const snowMiddle = document.createElement("img");
+        snowMiddle.src = "assets/images/snow5.png";
+        snowMiddle.classList.add("snow5-cake-scene");
+
+        // 3a immagine: parte inferiore della neve
+        const snowBottom = document.createElement("img");
+        snowBottom.src = "assets/images/snow6.png";
+        snowBottom.classList.add("snow6-cake-scene");
+
+        // aggiungo al contenitore
+        explodingCakeContainer.append(snowTop, snowMiddle, snowBottom);
+
+        scene.append(candlesHint);
+        document.body.append(explodingCakeContainer);
+
+        const candlePositions = [30, 40, 50, 60, 70];
+        const candles = [];
+
+        candlePositions.forEach(position => {
+            const candle = createCandle(position);
+            candles.push(candle);
+            cakeContainer.append(candle.element);
+        });
+
+        cake.onload = () => {
+            loading.remove();
+            candlesHint.classList.remove("hide");
+            candlesHint.classList.add("show");
+            cakeContainer.classList.remove("hide");
+        };
+
+        let candlesLeft = 5;
+        let prankCount = 0;
+        // const maxPranks = 5;
+        const maxPranks = 1;
+
+        candles.forEach(candle => {
+            candle.element.addEventListener("click", () => {
+                if (candle.flame.style.display === "none") {
+                    return;
+                }
+                candle.flame.style.display = "none";
+                candlesLeft--;
+
+                if (candlesLeft === 0) {
+                    prankCount++;
+
+                    if (prankCount <= maxPranks) {
+                        setTimeout(() => {
+                            relightRandomCandle(candles);
+                            candlesLeft = 1;
+                        }, 750);
+                    } else {
+                        setTimeout(() => {
+                            cakeContainer.classList.add("cake-wobble");
+                            // quando finisce l'animazione della torta
+                            setTimeout(() => {
+                                // compare la glassa con l'effetto splat
+                                explodingCakeContainer.classList.add("show");
+                                setTimeout(() => {
+                                    changeScene(showEnvelopeScene);
+                                }, 1500);
+                            }, 2500);
+                        }, 250);
+                    }
+                }
+            });
+        });
+        scene.append(cakeContainer);
+    }, 250);
+}
+
+function showEnvelopeScene(scene) {
+    setBackground("bg-envelope");
+    const title = createElement("h1", "Happy birthday, Fabio! 🎉");
+    const loading = createElement("p", "Just a little second...");
+    scene.append(title, loading);
+
+    setTimeout(() => {
+        const envelopeContainer = document.createElement("div");
+        envelopeContainer.classList.add("envelope-container");
+
+        // BUSTA
+        const envelopeBack = document.createElement("img");
+        envelopeBack.src = "assets/images/envelope-back.png";
+        envelopeBack.classList.add("envelope-back");
+
+        const paper = document.createElement("img");
+        paper.src = "assets/images/letter-paper-empty.png";
+        paper.classList.add("envelope-paper");
+        
+        const letterText = document.createElement("div");
+        letterText.classList.add("letter-text");
+
+        letterText.innerHTML = `
+            <p>Dear Keke,</p>
+            <p>happy birthdayyy! 💜</p>
+            <p>Yada yada yada...</p>
+            <p>With all my love,</p>
+            <p class="signature">Sara</p>
+        `;
+
+        const letter = document.createElement("div");
+        letter.classList.add("letter");
+
+        const letterWindow = document.createElement("div");
+        letterWindow.classList.add("letter-window");
+
+        letterWindow.append(letterText);
+
+        letter.append(paper, letterWindow);
+
+        const envelopeFront = document.createElement("img");
+        envelopeFront.src = "assets/images/envelope-front.png";
+        envelopeFront.classList.add("envelope-front");
+
+        const envelopeFlapClose = document.createElement("img");
+        envelopeFlapClose.src = "assets/images/envelope-flap-out.png";
+        envelopeFlapClose.classList.add("envelope-flap-close");
+
+        const envelopeFlapOpen = document.createElement("img");
+        envelopeFlapOpen.src = "assets/images/envelope-flap-in.png";
+        envelopeFlapOpen.classList.add("envelope-flap-open");
+
+        // SIGILLO
+        const sealContainer = document.createElement("div");
+        sealContainer.classList.add("seal-container");
+        
+        const sealTop = document.createElement("img");
+        sealTop.src = "assets/images/seal-top.png";
+        sealTop.classList.add("seal-top");
+
+        const sealBottom = document.createElement("img");
+        sealBottom.src = "assets/images/seal-bottom.png";
+        sealBottom.classList.add("seal-bottom");
+
+        const sealLeft = document.createElement("img");
+        sealLeft.src = "assets/images/seal-left.png";
+        sealLeft.classList.add("seal-left");
+
+        const sealRight = document.createElement("img");
+        sealRight.src = "assets/images/seal-right.png";
+        sealRight.classList.add("seal-right");
+
+        sealContainer.append(sealTop, sealBottom, sealLeft, sealRight);
+        
+        const pieces = [
+            sealTop,
+            sealRight,
+            sealBottom,
+            sealLeft
+        ];
+
+        const envelopeImages = [
+            envelopeBack,
+            paper,
+            envelopeFront,
+            envelopeFlapClose,
+            envelopeFlapOpen,
+            sealTop,
+            sealBottom,
+            sealLeft,
+            sealRight
+        ];
+
+        envelopeContainer.append(envelopeBack, letter, envelopeFront, envelopeFlapClose, envelopeFlapOpen, sealContainer);
+
+        document.addEventListener("click", (e) => {
+            const rect = sealContainer.getBoundingClientRect();
+        
+            if (
+                e.clientX >= rect.left &&
+                e.clientX <= rect.right &&
+                e.clientY >= rect.top &&
+                e.clientY <= rect.bottom
+            ) {
+                console.log("ELEMENTO CLICCATO:", e.target);
+            }
+        });
+
+        loading.remove();
+        const scrollHint = createElement("p", "Scroll from the top to read more!");
+        scrollHint.classList.add("hidden");
+
+        scene.append(scrollHint, envelopeContainer);
+
+        explodingCakeContainer.classList.add("dripping");
+
+        let imagesLoaded = 0;
+
+        function checkImageLoaded() {
+            imagesLoaded++;
+
+            // if (imagesLoaded === envelopeImages.length) {
+            //     explodingCakeContainer.classList.add("dripping");
+            // }
+        }
+
+        envelopeImages.forEach(image => {
+            if (image.complete) {
+                checkImageLoaded();
+            } else {
+                image.addEventListener("load", checkImageLoaded, { once: true });
+                image.addEventListener("error", checkImageLoaded, { once: true });
+            }
+        });
+
+        // animazioni
+        let piecesLeft = 4;
+
+        // nuova funzione di supporto
+        function dropSealPieces() {
+            let index = 0;
+            setTimeout(() => {
+                function next() {
+                    if (index >= pieces.length) return;
+                    const piece = pieces[index];
+                    piece.classList.add("fall");
+                    piece.addEventListener("animationend", () => {
+                        index++;
+                        if (index >= pieces.length) {
+                            setTimeout(() => {
+                                openEnvelope();
+                            }, 50);
+                            return;
+                        }
+                        next();
+                    }, { once: true });
+                }
+                next();
+            }, 375);
+        }
+
+        // nuova funzione di supporto
+        function openEnvelope() {
+            envelopeFlapClose.classList.add("close-flap-anim");
+            envelopeFlapOpen.classList.add("open-flap-anim");
+            setTimeout(() => {
+                envelopeBack.classList.add("show");
+                setTimeout(() => {
+                    letter.classList.add("rise");
+                    letter.addEventListener("animationend", () => {
+                        envelopeFront.classList.add("fade-out");
+                        envelopeFlapClose.classList.add("fade-out");
+                        envelopeFlapOpen.classList.add("fade-out");
+                        envelopeBack.classList.add("fade-out");
+                        setTimeout(() => {
+                            letterText.classList.add("show");
+                            sealContainer.remove();
+                            setTimeout(() => {
+                                scrollHint.classList.remove("hidden");
+                                scrollHint.classList.add("show");
+                            }, 1250);
+                        }, 1250);
+                    }, { once: true });
+                }, 1250);
+            }, 750);
+        }
+
+        sealContainer.addEventListener("click", () => {
+            console.log("CLICK SIGILLO RILEVATO");
+            if (piecesLeft === 4) {
+                sealTop.classList.add("detach", "detach-top");
+            }
+            else if (piecesLeft === 3) {
+                sealBottom.classList.add("detach", "detach-bottom");
+            }
+            else if (piecesLeft === 2) {
+                sealRight.classList.add("detach", "detach-right");
+            }
+            else if (piecesLeft === 1) {
+                sealLeft.classList.add("detach", "detach-left");
+            }
+            piecesLeft--;
+
+            if (piecesLeft === 0) {
+                dropSealPieces();
+            }
+        });
+    }, 1875);
 }
 
 // funzione di supporto per gli sfondi
