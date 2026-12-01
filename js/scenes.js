@@ -310,11 +310,16 @@ function showEnvelopeScene(scene) {
         letterText.classList.add("letter-text");
 
         letterText.innerHTML = `
-            <p>Dear Keke,</p>
-            <p>happy birthdayyy! 💜</p>
-            <p>Yada yada yada...</p>
-            <p>With all my love,</p>
-            <p class="signature">Sara</p>
+            <p class="letter-date">05/12/2026</p>
+            <p>Caro Fabio,</p>
+            <p>tanti tanti auguri!!</p>
+            <p>Ho scelto il blu notte e l'arancione per questo bigliettino perché mi sembravano i colori che più ti rappresentano. L'arancione per quell'energia e quella vivacità che porti con te, e che inevitabilmente finiscono per contagiare chi ti sta intorno, riuscendo a far ridere perfino chi pensa di non aver neanche un sorriso in sé. Il blu notte, invece, per quel senso di tranquillità, sicurezza e familiarità che riesci a trasmettere, un po' come un posto in cui sai di poter tornare e sentirti a casa.</p>
+            <p>Credo che una delle tue qualità più belle sia proprio il modo in cui riesci a far sentire le persone intorno a te. Che si tratti di amici di vecchia data o di persone entrate da poco nella tua vita, hai sempre il modo di far capire loro che ci sei. Sai interessarti davvero a quello che succede agli altri, coinvolgerli, ascoltarli e, quando serve, dispensare consigli che sono spesso tanto graditi quanto sorprendentemente precisi e diretti al punto. E hai anche questa curiosa capacità di azzeccare il momento in cui qualcuno ha più bisogno di sentirsi ascoltato, magari ancora prima che se ne renda conto. Il tutto intervallato da qualche battuta che, devo ammetterlo, ogni tanto riesce addirittura ad essere anche divertente.</p>
+            <p>Sei uno dei miei migliori amici e, senza troppi giri di parole, uno di quelli che chiunque sarebbe fortunato ad avere nella propria vita, ma che non tutti sanno meritarsi. Io sono decisamente grata di averti nella mia e spero di riuscire, nel tempo, a essere anche solo una parte dell'amico che sei tu per me. Perché se c'è qualcuno che merita di avere accanto persone capaci di esserci allo stesso modo, quello sei sicuramente tu.</p>
+            <p>Spero che quest'anno ti riservi qualche bella avventura, un po' di novità, più occasioni possibili per divertirti e, soprattutto, un sacco di motivi per essere felice.</p>
+            <p>E adesso basta con i sentimentalismi, che rischio seriamente di mettermi a vomitare.</p>
+            <p>Buon compleanno!</p>
+            <p class="letter-signature">Sara</p>
         `;
 
         const letter = document.createElement("div");
@@ -451,9 +456,10 @@ function showEnvelopeScene(scene) {
         // nuova funzione di supporto
         function openEnvelope() {
             envelopeFlapClose.classList.add("close-flap-anim");
-            envelopeFlapOpen.classList.add("open-flap-anim");
+            envelopeFlapClose.addEventListener("animationend", () => {
+                envelopeFlapOpen.classList.add("open-flap-anim");
+            }, { once: true });
             setTimeout(() => {
-                envelopeBack.classList.add("show");
                 setTimeout(() => {
                     letter.classList.add("rise");
                     letter.addEventListener("animationend", () => {
@@ -475,7 +481,6 @@ function showEnvelopeScene(scene) {
         }
 
         sealContainer.addEventListener("click", () => {
-            console.log("CLICK SIGILLO RILEVATO");
             if (piecesLeft === 4) {
                 sealTop.classList.add("detach", "detach-top");
             }

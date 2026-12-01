@@ -383,17 +383,17 @@ button:focus-visible {
   z-index: 5;
   width: 100%;
   left: 50%;
-  bottom: 17%;
-  transform: translateX(-50%) scaleY(1);
+  bottom: 12vh;
+  transform: translateX(-50%) translateY(0) scaleY(1);
   transform-origin: top center;
 }
 
 .envelope-flap-open {
   position: absolute;
-  z-index: 5;
+  z-index: 1;
   width: 100%;
   left: 50%;
-  top: 4.25%;
+  top: 0%;
   transform: translateX(-50%) scaleY(0);
   transform-origin: bottom center;
 }
@@ -403,21 +403,21 @@ button:focus-visible {
     transform: translateX(-50%) translateY(0) scaleY(0);
   }
   100% {
+    transform: translateX(-50%) translateY(2.875vh) scaleY(1);
+  }
+}
+@keyframes close-flap {
+  0% {
     transform: translateX(-50%) translateY(0) scaleY(1);
+  }
+  100% {
+    transform: translateX(-50%) translateY(2.875vh) scaleY(0);
   }
 }
 .envelope-flap-open.open-flap-anim {
   animation: open-flap 0.75s forwards ease-in;
 }
 
-@keyframes close-flap {
-  0% {
-    transform: translateX(-50%) translateY(0) scaleY(1);
-  }
-  100% {
-    transform: translateX(-50%) translateY(20px) scaleY(0);
-  }
-}
 .envelope-flap-close.close-flap-anim {
   animation: close-flap 0.75s forwards ease-in;
 }
@@ -425,18 +425,11 @@ button:focus-visible {
 .envelope-back {
   position: absolute;
   z-index: 1;
-  width: 100%;
+  width: 90%;
   height: auto;
   left: 50%;
-  bottom: 22.5%;
-  transform: translateX(-50%) scaleY(0);
-  transform-origin: center;
-  opacity: 0;
-  transition: transform 0.75s ease-out, opacity 0.75s ease-out;
-}
-
-.envelope-back.show {
-  transform: translateX(-50%) scaleY(1);
+  bottom: 11.25%;
+  transform: translateX(-50%);
   opacity: 1;
 }
 
@@ -446,7 +439,8 @@ button:focus-visible {
 
 .envelope-front,
 .envelope-flap-close,
-.envelope-flap-open {
+.envelope-flap-open,
+.envelope-back {
   transition: opacity 1s ease;
 }
 
@@ -506,15 +500,22 @@ button:focus-visible {
 }
 
 .letter-text p {
-  margin: 0 0 1rem;
+  margin: 0 0.5rem;
   font-size: 0.95rem;
   line-height: 1.55;
   text-align: left;
+  color: #101b2d;
+}
+.letter-text p.letter-signature, .letter-text p.letter-date {
+  text-align: right;
 }
 
-.signature {
+.letter-signature {
   margin-top: 2rem;
-  text-align: right;
+}
+
+.letter-date {
+  margin-bottom: 2rem;
 }
 
 .letter-text.show {
@@ -549,8 +550,6 @@ button:focus-visible {
   bottom: -7.5%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(255, 0, 0, 0.3);
-  outline: 2px solid red;
   pointer-events: auto !important;
   cursor: pointer;
 }
