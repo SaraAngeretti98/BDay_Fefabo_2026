@@ -1,6 +1,6 @@
 function showIntroScene(scene) {
     setBackground("bg-intro");
-    const title = createElement("h1", "Hellooooooooooouuuuuuh, Fefabo! 😎");
+    const title = createElement("h1", "Helloooooooooouuuuuh, Fefabo! 😎");
     const message = createElement("p", "I have a little surprise for you.");
     const button = createElement("button", "Show me!");
     title.classList.add("scene-title");
@@ -39,7 +39,8 @@ function showTooEarlyScene(scene) {
     contentContainer.classList.add("too-early-container");
     buttonsContainer.append(openButton, goBackButton);
     // Data per sbloccare il regalo: 5 dicembre 2026 00:00:01, JavaScript inizia a contare da 0 i mesi
-    const today = new Date();
+    // const today = new Date();
+    const today = testBirthdayDate;
     // Data di sblocco del regalo
     const unlockDate = new Date(
         birthdayYear,
@@ -330,6 +331,10 @@ function showEnvelopeScene(scene) {
 
         letter.append(paper, letterWindow);
 
+        const circleImage = document.createElement("img");
+        circleImage.src = "assets/images/circle-game.png";
+        circleImage.classList.add("interlude-image");
+
         const envelopeFront = document.createElement("img");
         envelopeFront.src = "assets/images/envelope-front.png";
         envelopeFront.classList.add("envelope-front");
@@ -380,27 +385,15 @@ function showEnvelopeScene(scene) {
             sealTop,
             sealBottom,
             sealLeft,
-            sealRight
+            sealRight,
+            circleImage
         ];
 
-        envelopeContainer.append(envelopeBack, letter, envelopeFront, envelopeFlapClose, envelopeFlapOpen, sealContainer);
-
-        document.addEventListener("click", (e) => {
-            const rect = sealContainer.getBoundingClientRect();
-        
-            if (
-                e.clientX >= rect.left &&
-                e.clientX <= rect.right &&
-                e.clientY >= rect.top &&
-                e.clientY <= rect.bottom
-            ) {
-                console.log("ELEMENTO CLICCATO:", e.target);
-            }
-        });
+        envelopeContainer.append(envelopeBack, letter, circleImage, envelopeFront, envelopeFlapClose, envelopeFlapOpen, sealContainer);
 
         loading.remove();
         const scrollHint = createElement("p", "Scroll from the top to read more!");
-        scrollHint.classList.add("hidden");
+        scrollHint.classList.add("hide");
 
         scene.append(scrollHint, envelopeContainer);
 
@@ -454,25 +447,53 @@ function showEnvelopeScene(scene) {
         // nuova funzione di supporto
         function openEnvelope() {
             envelopeFlapClose.classList.add("close-flap-anim");
+        
             envelopeFlapClose.addEventListener("animationend", () => {
                 envelopeFlapOpen.classList.add("open-flap-anim");
             }, { once: true });
+        
             setTimeout(() => {
                 setTimeout(() => {
-                    letter.classList.add("rise");
-                    letter.addEventListener("animationend", () => {
-                        envelopeFront.classList.add("fade-out");
-                        envelopeFlapClose.classList.add("fade-out");
-                        envelopeFlapOpen.classList.add("fade-out");
-                        envelopeBack.classList.add("fade-out");
+        
+                    // 1. esce l'img
+                    circleImage.classList.add("rise");
+        
+                    circleImage.addEventListener("animationend", () => {
+        
+                        // 2. rimane visibile per 3 secondi
                         setTimeout(() => {
-                            letterText.classList.add("show");
-                            sealContainer.remove();
-                            setTimeout(() => {
-                                scrollHint.classList.remove("hidden");
-                                scrollHint.classList.add("show");
-                            }, 1250);
-                        }, 1250);
+        
+                            // 3. riscende
+                            circleImage.classList.remove("rise");
+                            void circleImage.offsetWidth;
+                            circleImage.classList.add("sink");
+        
+                            circleImage.addEventListener("animationend", () => {
+        
+                                // 4. la tolgo
+                                circleImage.remove();
+        
+                                // 5. ora la lettera
+                                letter.classList.add("rise");
+        
+                                letter.addEventListener("animationend", () => {
+                                    envelopeFront.classList.add("fade-out");
+                                    envelopeFlapClose.classList.add("fade-out");
+                                    envelopeFlapOpen.classList.add("fade-out");
+                                    envelopeBack.classList.add("fade-out");
+        
+                                    setTimeout(() => {
+                                        letterText.classList.add("show");
+                                        sealContainer.remove();
+        
+                                        setTimeout(() => {
+                                            scrollHint.classList.remove("hide");
+                                            scrollHint.classList.add("show");
+                                        }, 1250);
+                                    }, 1250);
+                                }, { once: true });
+                            }, { once: true });
+                        }, 3000);
                     }, { once: true });
                 }, 1250);
             }, 750);

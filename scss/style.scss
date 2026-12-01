@@ -86,6 +86,30 @@ button {
     gap: 17.5px;
 }
 
+@media (max-width: 600px) {
+    h1 {
+        font-size: clamp(1.6rem, 7vw, 2.5rem);
+        white-space: normal;
+        padding: 0 10px;
+    }
+
+    p {
+        font-size: 1.1rem;
+        padding: 0 10px;
+    }
+
+    button {
+        font-size: 1rem;
+        max-width: 90%;
+        white-space: nowrap;
+    }
+
+    #scene {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
 .open-button {
     transition: transform 0.25s ease-out;
 }
@@ -383,7 +407,7 @@ button {
     z-index: 5;
     width: 100%;
     left: 50%;
-    bottom: 12vh;
+    bottom: 17%;
     transform: translateX(-50%) translateY(0) scaleY(1);
     transform-origin: top center;
 }
@@ -550,6 +574,47 @@ button {
 
 .scroll-hint.show {
     opacity: 1;
+}
+
+.interlude-image {
+    position: absolute;
+    z-index: 3;
+
+    width: 25%;
+    height: auto;
+
+    left: 50%;
+    bottom: 12.5vh;
+
+    opacity: 0;
+    transform: translate(-50%, 50%);
+}
+
+.interlude-image.rise {
+    opacity: 1;
+    animation: image-rise 1.5s ease-out forwards;
+}
+
+.interlude-image.sink {
+    animation: image-sink 1.5s ease-in forwards;
+}
+
+@keyframes image-rise {
+    from {
+        transform: translate(-50%, 50%);
+    }
+    to {
+        transform: translate(-50%, -95%);
+    }
+}
+
+@keyframes image-sink {
+    from {
+        transform: translate(-50%, -95%);
+    }
+    to {
+        transform: translate(-50%, 50%);
+    }
 }
 
 // la ceralacca
